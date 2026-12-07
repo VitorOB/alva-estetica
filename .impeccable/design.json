@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Alva Estética Avançada",
+  "extensions": {
+    "colorMeta": {
+      "anil": { "role": "primary", "displayName": "Anil", "canonical": "oklch(27.1% 0.054 269)", "tonalRamp": ["#060a18", "#1c2338", "#343e5c", "#515d7d", "#737fa1", "#97a4c7", "#bfcae7", "#e6eeff"] },
+      "trama": { "role": "secondary", "displayName": "Trama", "canonical": "oklch(41.8% 0.080 268)", "tonalRamp": ["#04091e", "#172242", "#2e3d69", "#4a5b8b", "#6c7eb0", "#90a3d7", "#b9caf4", "#e1eeff"] },
+      "lavado": { "role": "secondary", "displayName": "Anil lavado", "canonical": "oklch(79.1% 0.041 265)", "tonalRamp": ["#070b15", "#1c2434", "#354055", "#525e75", "#748099", "#98a5bf", "#c0cbe0", "#e7efff"] },
+      "linho": { "role": "neutral", "displayName": "Linho", "canonical": "oklch(93.7% 0.008 91)", "tonalRamp": ["#0c0b09", "#252421", "#41403b", "#5f5d58", "#82807b", "#a6a49f", "#cccac6", "#efeeeb"] },
+      "algodao": { "role": "neutral", "displayName": "Algodão", "canonical": "oklch(97.6% 0.005 95)", "tonalRamp": ["#0b0b0a", "#252422", "#40403d", "#5e5e5a", "#81807d", "#a5a5a1", "#cbcac7", "#efeeec"] },
+      "ardosia": { "role": "neutral", "displayName": "Ardósia", "canonical": "oklch(45.2% 0.037 271)", "tonalRamp": ["#080b14", "#1f2332", "#393f53", "#565d73", "#787f97", "#9ca4bc", "#c3cade", "#e9eefd"] },
+      "crua": { "role": "neutral", "displayName": "Linha crua", "canonical": "oklch(82.6% 0.014 93)", "tonalRamp": ["#0c0b08", "#26241e", "#424038", "#605e55", "#838077", "#a7a59b", "#cdcac3", "#f0eee8"] },
+      "erro": { "role": "neutral", "displayName": "Erro", "canonical": "oklch(46.5% 0.147 24)", "tonalRamp": ["#250000", "#4d0003", "#7a0913", "#a03130", "#c95752", "#f27d75", "#ffada5", "#ffd9d2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "H1 de cada página, Hedvig 400, alinhado à esquerda, medida curta." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de seção (H2), também nas faixas anil." },
+      "title": { "displayName": "Title", "purpose": "Nomes de tratamento nas listas, títulos das etapas, H3." },
+      "body-large": { "displayName": "Body large", "purpose": "Parágrafo de abertura de seção, em ardósia ou anil lavado, até 38rem." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido; 500 em links e botões." },
+      "label": { "displayName": "Label", "purpose": "Rótulo curto em caixa normal: categoria, nome do bloco. Nunca caixa-alta espaçada." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Respostas a ação: costura ativa (220ms), botão pressionado (160ms), itens da lista (260ms), menu (220ms)." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Revelação da foto do seletor como fio puxado (clip-path, 420ms)." },
+      { "name": "costura-ativa", "value": "transform scaleX(0 → 1) 220ms ease-out, origem à esquerda", "purpose": "Alinhavo vira costura firme na opção escolhida." },
+      { "name": "fio-puxado", "value": "clip-path inset(0 100% 0 0 → 0) 420ms ease-in-out", "purpose": "Troca de foto no seletor (desktop). Celular: opacidade 200ms." },
+      { "name": "sobe", "value": "opacity 0 → 1, translateY(6px → 0), 260ms ease-out, intervalos 45/80/110ms", "purpose": "Itens da lista do seletor e abertura do menu do celular." },
+      { "name": "costurar-scroll", "value": "transform scaleX/scaleY linear, animation-timeline: view(), range entry 30% cover 55% (h) / entry 0% cover 60% (v)", "purpose": "Costura das etapas avança com a rolagem. Sem suporte ou com movimento reduzido: costura pronta." },
+      { "name": "reduced-motion", "value": "esmaecimento de 150ms; transições de costura, botão e dúvidas em 0ms; sem escala ao pressionar", "purpose": "Versão de toda animação para prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão anil",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Agendar avaliação pelo WhatsApp; o botão principal de toda página.",
+      "html": "<a class=\"ds-btn ds-btn-anil\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z\"/></svg>Agendar avaliação</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding: 0.75rem 1.375rem; border-radius: 2px; font-family: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.3; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, color 200ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #3a4a78; outline-offset: 3px; } .ds-btn-anil { background: #1c2541; color: #f8f7f3; } .ds-btn-anil:hover { background: #3a4a78; }"
+    },
+    {
+      "name": "Botão claro",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Botão sobre fundo anil (menu do celular).",
+      "html": "<div style=\"background:#1c2541;padding:1.5rem\"><a class=\"ds-btn-claro\" href=\"#\">Agendar pelo WhatsApp</a></div>",
+      "css": ".ds-btn-claro { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.75rem 1.375rem; border-radius: 2px; background: #f8f7f3; color: #1c2541; font-family: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif; font-weight: 500; font-size: 1rem; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease; } .ds-btn-claro:hover { background: #eceae4; } .ds-btn-claro:active { transform: scale(0.97); } .ds-btn-claro:focus-visible { outline: 2px solid #aebbd6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Link em alinhavo",
+      "kind": "custom",
+      "refersTo": "link-costura",
+      "description": "Sublinhado tracejado em repouso; costura contínua no hover e no foco.",
+      "html": "<p style=\"font-family:'Albert Sans',system-ui,sans-serif;font-size:1.0625rem\"><a class=\"ds-link-costura\" href=\"#\">Saiba mais</a></p>",
+      "css": ".ds-link-costura { color: #3a4a78; font-weight: 500; text-decoration-line: underline; text-decoration-style: dashed; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); } .ds-link-costura:hover, .ds-link-costura:focus-visible { text-decoration-style: solid; text-decoration-color: currentColor; } .ds-link-costura:focus-visible { outline: 2px solid #3a4a78; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Opção em linha de costura",
+      "kind": "chip",
+      "refersTo": "option-stitch",
+      "description": "Seletor de área e filtro: alinhavo tracejado quando inativa, costura contínua quando ativa.",
+      "html": "<div class=\"ds-costura-grupo\" role=\"radiogroup\" aria-label=\"Onde você quer cuidar?\"><button class=\"ds-costura\" role=\"radio\" aria-checked=\"true\">Rosto</button><button class=\"ds-costura\" role=\"radio\" aria-checked=\"false\">Pele</button><button class=\"ds-costura\" role=\"radio\" aria-checked=\"false\">Corpo</button></div>",
+      "css": ".ds-costura-grupo { display: flex; gap: 2.5rem; } .ds-costura { position: relative; min-width: 7rem; min-height: 3rem; padding: 0.75rem 0 0.875rem; background: none; border: 0; text-align: left; font-family: 'Hedvig Letters Serif Variable', 'Hedvig Letters Serif', Georgia, serif; font-size: 1.5rem; color: #4e556b; cursor: pointer; transition: color 200ms ease; } .ds-costura::before, .ds-costura::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; } .ds-costura::before { background: repeating-linear-gradient(90deg, #c9c6bc 0 7px, transparent 7px 12px); } .ds-costura::after { background: #1c2541; transform: scaleX(0); transform-origin: left center; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-costura[aria-checked='true'] { color: #1c2541; } .ds-costura[aria-checked='true']::after { transform: scaleX(1); } .ds-costura:hover { color: #1c2541; } .ds-costura:focus-visible { outline: 2px solid #3a4a78; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Menu do cabeçalho",
+      "kind": "nav",
+      "refersTo": "option-stitch-active",
+      "description": "Alinhavo escondido em repouso; aparece no hover e no foco; só a página atual mostra a costura.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item\" href=\"#\">Tratamentos</a><a class=\"ds-nav-item\" href=\"#\" aria-current=\"page\">A clínica</a><a class=\"ds-nav-item\" href=\"#\">Avaliação</a><a class=\"ds-nav-item\" href=\"#\">Contato</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.75rem; background: #eceae4; padding: 1rem 1.5rem; font-family: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif; font-size: 0.9375rem; } .ds-nav-item { position: relative; display: block; padding: 0.75rem 0 0.875rem; font-weight: 500; color: #4e556b; text-decoration: none; transition: color 200ms ease; } .ds-nav-item::before, .ds-nav-item::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; } .ds-nav-item::before { background: repeating-linear-gradient(90deg, #c9c6bc 0 7px, transparent 7px 12px); opacity: 0; transition: opacity 200ms ease; } .ds-nav-item::after { background: #1c2541; transform: scaleX(0); transform-origin: left center; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav-item:hover, .ds-nav-item[aria-current='page'] { color: #1c2541; } .ds-nav-item:hover::before, .ds-nav-item:focus-visible::before { opacity: 1; } .ds-nav-item[aria-current='page']::after { transform: scaleX(1); } .ds-nav-item:focus-visible { outline: 2px solid #3a4a78; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo do formulário curto que monta a mensagem do WhatsApp.",
+      "html": "<label class=\"ds-campo-rotulo\" for=\"ds-nome\">Seu nome</label><input id=\"ds-nome\" class=\"ds-campo\" type=\"text\" placeholder=\"Como podemos te chamar?\">",
+      "css": ".ds-campo-rotulo { display: block; font-family: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; color: #1c2541; } .ds-campo { width: 100%; min-height: 3.25rem; margin-top: 0.5rem; padding: 0.75rem 0.875rem; background: #f8f7f3; color: #1c2541; border: 1px solid #4e556b; border-radius: 2px; font: inherit; font-size: 16px; transition: border-color 200ms ease; } .ds-campo::placeholder { color: #4e556b; } .ds-campo:focus-visible { outline: 2px solid #3a4a78; outline-offset: 1px; } .ds-campo[aria-invalid='true'] { border-color: #9b2c2c; }"
+    },
+    {
+      "name": "Fio das etapas",
+      "kind": "custom",
+      "description": "Alinhavo por baixo e costura firme que avança com a rolagem (transform). Sem suporte ou com movimento reduzido, costura pronta.",
+      "html": "<div class=\"ds-etapas\"><span class=\"ds-fio\"></span><span class=\"ds-fio-firme\"></span><span class=\"ds-no\"><span></span></span><span class=\"ds-no\"><span></span></span><span class=\"ds-no\"><span></span></span><span class=\"ds-no\"><span></span></span></div>",
+      "css": ".ds-etapas { position: relative; display: flex; justify-content: space-between; background: #1c2541; padding: 2rem; color: #aebbd6; } .ds-fio, .ds-fio-firme { position: absolute; left: 2rem; right: 2rem; top: calc(2rem + 0.6875rem); height: 1px; } .ds-fio { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px); opacity: 0.6; } .ds-fio-firme { background: currentColor; transform-origin: left center; } .ds-no { position: relative; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid #aebbd6; border-radius: 9999px; background: #1c2541; } .ds-no span { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: #aebbd6; } @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .ds-fio-firme { animation: ds-costurar linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; } } } @keyframes ds-costurar { from { transform: scaleX(0); } to { transform: scaleX(1); } }"
+    },
+    {
+      "name": "Marcador de conteúdo",
+      "kind": "chip",
+      "refersTo": "marker",
+      "description": "Dado que a clínica real precisa fornecer, entre colchetes e destacado.",
+      "html": "<p class=\"ds-marcador-texto\"><mark class=\"ds-marcador\">[nota no Google]</mark> no Google, <mark class=\"ds-marcador\">[nº de avaliações]</mark> avaliações</p>",
+      "css": ".ds-marcador-texto { font-family: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif; font-size: 0.9375rem; color: #4e556b; } .ds-marcador { background: color-mix(in srgb, #aebbd6 45%, transparent); color: inherit; padding: 0 0.2em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O cuidado está no avesso",
+    "overview": "O sistema é um tecido de duas faces. A frente é linho cru acinzentado, calma, com fotos de pele em luz do dia, ambiente claro e texturas; é onde ficam os tratamentos, os depoimentos e o espaço. O avesso é anil, ocupa a largura toda e abriga o trabalho que sustenta o cuidado: as etapas da avaliação, a abordagem da responsável técnica, as contraindicações, o contato e o rodapé. O anil não é detalhe: ele aparece em faixas inteiras, sem moldura, e responde por algo entre 30% e 40% de cada página.\n\nA identidade vem do linho e do tear mineiro, não de um \"tema de clínica\". O estado de qualquer escolha é uma linha de costura: o que está inativo é alinhavo (tracejado fino), o que está ativo ou atual é costura firme (linha contínua). Essa linguagem se repete no seletor da home, no filtro de tratamentos, no menu, nos links e no fio que liga as etapas da avaliação, de modo que o efeito de assinatura é a própria gramática do site, não um enfeite.\n\nA densidade é baixa e o tom é sóbrio: duas famílias tipográficas, superfícies planas, cantos quase retos, nenhuma sombra decorativa, nenhum degradê. O movimento é todo em CSS, só responde a ações (trocar área, abrir menu, foco) ou acompanha a rolagem de forma contínua no fio das etapas; não há animação de entrada por seção, parallax nem rolagem suave. Recusas confirmadas: rosa-bebê com dourado, rosto de modelo em close no hero, três cartões iguais de serviço.",
+    "keyCharacteristics": [
+      "Duas faces: frente em linho e algodão, avesso em faixas anil de ponta a ponta.",
+      "Estado em linha de costura: alinhavo tracejado = inativo, costura contínua = ativo.",
+      "Serifa de baixo contraste nos títulos (peso 400), sem serifa humana no texto.",
+      "Plano: sem sombras, sem degradês, cantos de 2px.",
+      "Movimento só em CSS (transform, opacity, clip-path), sempre com versão para movimento reduzido.",
+      "Conteúdo a trocar aparece como [marcador] visível, nunca como número inventado."
+    ],
+    "rules": [
+      { "name": "A Regra das Duas Faces", "body": "Seções de frente são linho (ou algodão); seções de avesso são anil e vão de borda a borda, sem moldura nem cartão. Nunca um bloco anil \"flutuando\" dentro da coluna.", "section": "colors" },
+      { "name": "A Regra da Linha Crua", "body": "A linha crua existe para o alinhavo e para os filetes. Se ela aparecer como cor de texto, está errado.", "section": "colors" },
+      { "name": "A Regra do Calor nas Fotos", "body": "Nenhuma cor quente na interface: nada de rosa, dourado ou bege creme. O calor é da pele nas fotografias.", "section": "colors" },
+      { "name": "A Regra do Peso Único", "body": "Títulos em Hedvig sempre no peso 400. O contraste vem do tamanho e do espaço, nunca de negrito, itálico ou palavra colorida no meio do título.", "section": "typography" },
+      { "name": "A Regra do Rótulo que Diz Algo", "body": "O rótulo pequeno só existe quando carrega informação (categoria, área, etapa, nome do bloco). Nunca em caixa-alta espaçada, nunca como enfeite acima de todo título.", "section": "typography" },
+      { "name": "A Regra do Tecido Plano", "body": "Nenhuma sombra, nenhum degradê, nenhum desfoque de fundo. Profundidade é camada de tecido: uma superfície sobre a outra.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** alternar frente (linho, algodão) e avesso (anil de borda a borda) para separar o que é cuidado visível do trabalho que o sustenta.",
+      "**Do** expressar qualquer estado de escolha com a linha de costura: alinhavo tracejado inativo, costura contínua ativa, estado lido de `aria-checked`, `aria-pressed` ou `aria-current`.",
+      "**Do** manter títulos em Hedvig Letters Serif 400 alinhados à esquerda e o texto em Albert Sans; só essas duas famílias, hospedadas no próprio site.",
+      "**Do** animar apenas `transform`, `opacity` e `clip-path`, em CSS, e dar a cada animação uma versão com `prefers-reduced-motion` (esmaecimento curto ou estado final pronto).",
+      "**Do** mostrar dados ausentes como [marcador] visível.",
+      "**Do** trocar textos, fotos, contatos e áreas apenas em `src/content/siteConfig.ts`; o mesmo sistema serve a outra clínica (estética, dermatologia, odontologia estética) sem tocar em componente.",
+      "**Do** escolher fotos pela regra do conteúdo: pele de pessoas de 35 anos ou mais, luz do dia, recorte parcial (bochecha, mandíbula, perfil), ambientes claros e frios, texturas de tecido."
+    ],
+    "donts": [
+      "**Don't** usar rosa-bebê, dourado, degradê ou sombra decorativa.",
+      "**Don't** colocar rosto de modelo em close no hero nem montar três cartões iguais de serviço.",
+      "**Don't** usar agulhas, seringas, pele avermelhada ou antes e depois nas fotos.",
+      "**Don't** pôr rótulo em caixa-alta espaçada acima dos títulos, nem rótulo que não diga categoria, área, etapa ou nome do bloco.",
+      "**Don't** destacar palavra em itálico, negrito ou cor no meio de um título.",
+      "**Don't** adicionar biblioteca de animação, parallax, rolagem suave ou animação de entrada por seção.",
+      "**Don't** usar a linha crua como cor de texto.",
+      "**Don't** escrever texto, número ou preço fixo dentro de componente."
+    ]
+  }
+}

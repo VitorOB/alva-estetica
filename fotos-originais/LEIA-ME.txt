@@ -1,0 +1,5 @@
+Coloque aqui as fotos originais da clínica (jpg, png, webp...) e rode:
+
+  npm run otimizar-imagens
+
+As versões otimizadas vão para public/fotos/. Veja o README.

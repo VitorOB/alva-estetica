@@ -1,0 +1,484 @@
+@import "@fontsource-variable/hedvig-letters-serif";
+@import "@fontsource-variable/albert-sans/wght.css";
+@import "tailwindcss";
+
+/* ───────────── Tokens ───────────── */
+
+@theme {
+  --color-linho: #eceae4;
+  --color-algodao: #f8f7f3;
+  --color-anil: #1c2541;
+  --color-ardosia: #4e556b;
+  --color-trama: #3a4a78;
+  --color-lavado: #aebbd6;
+  --color-crua: #c9c6bc;
+
+  --font-display: "Hedvig Letters Serif Variable", "Hedvig Letters Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Albert Sans Variable", "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --spacing-gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --spacing-header: 4.5rem;
+}
+
+/* ───────────── Base ───────────── */
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--color-linho);
+    color: var(--color-anil);
+    scrollbar-color: var(--color-ardosia) var(--color-linho);
+    scrollbar-width: thin;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    caret-color: var(--color-trama);
+  }
+
+  ::selection {
+    background: var(--color-lavado);
+    color: var(--color-anil);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.28em;
+    text-decoration-thickness: 1px;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="radio"],
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="radio"],
+  summary,
+  .btn {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* evita o zoom do iPhone ao focar */
+    font-family: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-trama);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .no-anil :focus-visible,
+  .bg-anil :focus-visible {
+    outline-color: var(--color-lavado);
+  }
+
+  img {
+    color: transparent; /* sem ícone de imagem quebrada enquanto carrega */
+  }
+}
+
+/* ───────────── Componentes ───────────── */
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .rotulo {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-ardosia);
+  }
+
+  .bg-anil .rotulo {
+    color: var(--color-lavado);
+  }
+
+  .titulo-1,
+  .titulo-2,
+  .titulo-3 {
+    font-family: var(--font-display);
+  }
+
+  .titulo-1 {
+    font-size: clamp(2.5rem, 1.55rem + 3.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .titulo-2 {
+    font-size: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .titulo-3 {
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    line-height: 1.2;
+  }
+
+  .texto-grande {
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .medida {
+    max-width: 38rem;
+  }
+
+  /* Botões: etiqueta de tecido, cantos quase retos */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.375rem;
+    border-radius: 2px;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-anil {
+    background: var(--color-anil);
+    color: var(--color-algodao);
+  }
+
+  .btn-claro {
+    background: var(--color-algodao);
+    color: var(--color-anil);
+  }
+
+  .btn-contorno {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-anil:hover {
+      background: var(--color-trama);
+    }
+    .btn-claro:hover {
+      background: var(--color-linho);
+    }
+    .btn-contorno:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+  }
+
+  /* Link em alinhavo: tracejado em repouso, costura contínua no hover/foco */
+  .link-costura {
+    text-decoration-line: underline;
+    text-decoration-style: dashed;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+    font-weight: 500;
+  }
+
+  .link-costura:focus-visible {
+    text-decoration-style: solid;
+    text-decoration-color: currentColor;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link-costura:hover {
+      text-decoration-style: solid;
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* Opção com linha de costura: alinhavo quando inativa, costura firme quando ativa */
+  .costura {
+    position: relative;
+    padding-block: 0.75rem 0.875rem;
+    color: var(--color-ardosia);
+    transition: color 200ms ease;
+  }
+
+  .costura::before,
+  .costura::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+  }
+
+  .costura::before {
+    background: repeating-linear-gradient(90deg, var(--color-crua) 0 7px, transparent 7px 12px);
+  }
+
+  .costura::after {
+    background: var(--color-anil);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .costura[aria-checked="true"],
+  .costura[aria-pressed="true"],
+  .costura[aria-current="page"] {
+    color: var(--color-anil);
+  }
+
+  .costura[aria-checked="true"]::after,
+  .costura[aria-pressed="true"]::after,
+  .costura[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .costura:hover {
+      color: var(--color-anil);
+    }
+  }
+
+  /* No menu, o alinhavo fica escondido em repouso: só a costura da página atual aparece */
+  .costura-nav::before {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .costura-nav:focus-visible::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .costura-nav:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* Marcador de conteúdo a trocar: [nota no Google], [CRM nº]... */
+  .marcador {
+    background: color-mix(in srgb, var(--color-lavado) 45%, transparent);
+    color: inherit;
+    padding: 0 0.2em;
+    border-radius: 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .bg-anil .marcador {
+    background: color-mix(in srgb, var(--color-lavado) 22%, transparent);
+  }
+
+  /* Linha de alinhavo usada como fio entre etapas */
+  .fio-h {
+    height: 1px;
+    background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px);
+  }
+
+  .fio-v {
+    width: 1px;
+    background: repeating-linear-gradient(180deg, currentColor 0 7px, transparent 7px 12px);
+  }
+
+  /* Costura firme sobre o alinhavo */
+  .fio-firme-h {
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+  }
+
+  .fio-firme-v {
+    width: 1px;
+    background: currentColor;
+    transform-origin: center top;
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-algodao);
+    border: 1px solid var(--color-ardosia);
+    border-radius: 2px;
+    transition: border-color 200ms ease;
+  }
+
+  .campo:focus-visible {
+    outline-offset: 1px;
+  }
+
+  .campo[aria-invalid="true"] {
+    border-color: #9b2c2c;
+  }
+
+  /* Dúvidas frequentes */
+  .duvida summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .duvida summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .duvida .duvida-icone {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .duvida[open] .duvida-icone {
+    transform: rotate(45deg);
+  }
+}
+
+/* ───────────── Assinatura: troca de área no seletor ───────────── */
+
+@keyframes fio-puxado {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.seletor-foto[data-estado="entrando"] {
+  animation: fio-puxado 420ms var(--ease-in-out) both;
+}
+
+.seletor-lista[data-ativo="true"][data-animar="true"] > li {
+  animation: sobe 260ms var(--ease-out) both;
+}
+
+.seletor-lista[data-ativo="true"][data-animar="true"] > li:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.seletor-lista[data-ativo="true"][data-animar="true"] > li:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.seletor-lista[data-ativo="true"][data-animar="true"] > li:nth-child(4) {
+  animation-delay: 110ms;
+}
+
+/* Celular: versão leve, sem máscara (só troca de opacidade) */
+@media (max-width: 767px) {
+  .seletor-foto[data-estado="entrando"] {
+    animation: aparece 200ms ease both;
+  }
+}
+
+/* Menu do celular */
+.menu-dialogo[open] {
+  animation: sobe 220ms var(--ease-out);
+}
+
+.menu-dialogo::backdrop {
+  background: rgb(28 37 65 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seletor-foto[data-estado="entrando"] {
+    animation: aparece 150ms ease both;
+  }
+  .seletor-lista[data-ativo="true"][data-animar="true"] > li,
+  .menu-dialogo[open] {
+    animation-name: aparece;
+    animation-duration: 150ms;
+  }
+  .costura::after,
+  .btn,
+  .duvida .duvida-icone {
+    transition-duration: 0ms;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* A costura avança com a rolagem (só transform). Sem suporte ou com movimento reduzido: costura pronta. */
+@keyframes costurar-h {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes costurar-v {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fio-firme-h {
+      animation: costurar-h linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+
+    .fio-firme-v {
+      animation: costurar-v linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
