@@ -9,6 +9,7 @@ import {
   type Photo,
   type Treatment,
 } from "../content/siteConfig";
+import type { FiguraId } from "./fios-meta";
 import { imageSrcSet, ogImageUrl, widthSets } from "./images";
 import { isFilled } from "./text";
 
@@ -19,8 +20,11 @@ export interface RouteInfo {
   seo: PageSeo;
   /** Nome curto para a trilha (breadcrumb) */
   label: string;
-  /** Foto principal: pré-carregada no <head>, com o mesmo srcset/sizes da página */
-  lcp?: { photo: Photo; sizes: string; media?: string };
+  /**
+   * Imagem principal: pré-carregada no <head>, com o mesmo srcset/sizes da página.
+   * Uma foto, ou a imagem estática de uma figura em fios (AVIF de public/figuras/).
+   */
+  lcp?: { photo?: Photo; figura?: FiguraId; sizes: string; media?: string };
   treatment?: Treatment;
   index: boolean;
 }
@@ -29,7 +33,7 @@ const label = (to: string) => nav.find((item) => item.to === to)?.label ?? "";
 
 /** Valores de `sizes` usados nas fotos principais (precisam bater com os componentes). */
 export const lcpSizes = {
-  home: "(min-width: 768px) 58vw, 100vw",
+  home: "(min-width: 1440px) 540px, (min-width: 768px) 40vw, 100vw",
   treatment: "(min-width: 768px) 50vw, 100vw",
 };
 
@@ -38,7 +42,8 @@ export const routes: RouteInfo[] = [
     path: "/",
     seo: pages.home.seo,
     label: business.shortName,
-    lcp: { photo: pages.home.hero.photo, sizes: lcpSizes.home, media: "(min-width: 768px)" },
+    // No celular a figura fica abaixo da dobra (o LCP é o título): só pré-carrega no computador
+    lcp: { figura: "perfil", sizes: lcpSizes.home, media: "(min-width: 768px)" },
     index: true,
   },
   { path: "/tratamentos", seo: pages.treatments.seo, label: label("/tratamentos"), index: true },
@@ -199,8 +204,14 @@ function headData(route: RouteInfo): HeadData {
 /** Pré-carrega a foto principal com o mesmo srcset e sizes que a página usa. */
 function preloadTag(route: RouteInfo): string {
   if (!route.lcp) return "";
-  const { photo, sizes, media } = route.lcp;
-  return `<link rel="preload" as="image" type="image/webp" imagesrcset="${escapeHtml(imageSrcSet(photo.src, widthSets.hero))}" imagesizes="${sizes}"${
+  const { photo, figura, sizes, media } = route.lcp;
+  const [type, srcset] = figura
+    ? ["image/avif", [480, 960].map((w) => `/figuras/${figura}-${w}.avif ${w}w`).join(", ")]
+    : photo
+      ? ["image/webp", imageSrcSet(photo.src, widthSets.hero)]
+      : ["", ""];
+  if (!srcset) return "";
+  return `<link rel="preload" as="image" type="${type}" imagesrcset="${escapeHtml(srcset)}" imagesizes="${sizes}"${
     media ? ` media="${media}"` : ""
   } fetchpriority="high" />`;
 }

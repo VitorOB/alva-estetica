@@ -51,7 +51,7 @@ export interface Treatment {
   slug: string;
   name: string;
   category: CategoryId;
-  /** Em que áreas do seletor "Onde você quer cuidar?" ele aparece */
+  /** Áreas do corpo que ele trata: definem os "tratamentos relacionados" da página de cada um */
   areas: AreaId[];
   /** Uma ou duas frases: aparece nas listas */
   summary: string;
@@ -112,6 +112,8 @@ export const business = {
   whatsapp: "5531993628211",
   whatsappDisplay: "(31) 99362-8211",
   email: "[e-mail da clínica]",
+  /** CNPJ ou CPF. Vazio ("") não aparece no rodapé. */
+  cnpj: "",
   instagram: "https://www.instagram.com/",
   instagramHandle: "[@perfil da clínica]",
   /** Link do Google Maps. Troque pelo link "Compartilhar" do endereço real. */
@@ -157,6 +159,11 @@ export const whatsappMessages = {
   form: "Olá! Meu nome é {nome}. Gostaria de agendar uma avaliação para {tratamento}. Melhor horário para mim: {horario}.",
   /** Quando a pessoa ainda não sabe qual tratamento */
   formUnsure: "Olá! Meu nome é {nome}. Gostaria de agendar uma avaliação e ainda não sei qual tratamento. Melhor horário para mim: {horario}.",
+  /** Botão "Agendar avaliação" do painel de cada aba. {categoria} vira o "phrase" da categoria */
+  category: "Olá! Gostaria de agendar uma avaliação para {categoria}.",
+  /** Janela "Por onde quer começar?" */
+  starter: "Olá! Gostaria de começar por {categoria}. Pode me ajudar a agendar uma avaliação?",
+  starterUnsure: "Olá! Ainda estou em dúvida sobre por onde começar. Pode me ajudar a agendar uma avaliação?",
 };
 
 /* ───────────────────────── Navegação e textos de interface ───────────────────────── */
@@ -286,34 +293,52 @@ export const photos = {
   },
 } satisfies Record<string, Photo>;
 
-/* ───────────────────────── Categorias e áreas ───────────────────────── */
+/* ───────────────────────── Categorias ───────────────────────── */
 
-export const categories: { id: CategoryId; label: string }[] = [
-  { id: "facial", label: "Facial" },
-  { id: "corporal", label: "Corporal" },
-  { id: "injetaveis", label: "Injetáveis" },
-  { id: "laser", label: "Laser" },
-];
-
-/** Áreas do seletor "Onde você quer cuidar?" da página inicial */
-export const areas: { id: AreaId; label: string; intro: string; photo: Photo }[] = [
+/**
+ * Categorias: filtros de /tratamentos e abas da página inicial.
+ * phrase: como a categoria entra nas mensagens do WhatsApp ("Gostaria de agendar uma avaliação para {phrase}").
+ * intro: texto do painel da aba. figure: ilustração em fios (ver src/lib/fios.ts). caption: legenda da figura.
+ */
+export const categories: {
+  id: CategoryId;
+  label: string;
+  phrase: string;
+  intro: string;
+  figure: "facial" | "corporal" | "injetaveis" | "laser";
+  caption: string;
+}[] = [
   {
-    id: "rosto",
-    label: "Rosto",
-    intro: "Linhas de expressão, volume e contorno, tratados com doses e pontos pensados para os seus traços.",
-    photo: photos.rostoMaduro,
+    id: "facial",
+    label: "Facial",
+    phrase: "tratamentos faciais",
+    intro: "Textura, poros e viço do rosto. Cuidados que renovam a pele aos poucos, no ritmo dela.",
+    figure: "facial",
+    caption: "FIG. 02 / Facial",
   },
   {
-    id: "pele",
-    label: "Pele",
-    intro: "Textura, manchas e viço. Cuidados que renovam a pele aos poucos, no ritmo dela.",
-    photo: photos.texturaPele,
-  },
-  {
-    id: "corpo",
-    label: "Corpo",
+    id: "corporal",
+    label: "Corporal",
+    phrase: "tratamentos corporais",
     intro: "Firmeza e qualidade da pele do corpo, com tecnologia e estímulo de colágeno.",
-    photo: photos.ombro,
+    figure: "corporal",
+    caption: "FIG. 03 / Corporal",
+  },
+  {
+    id: "injetaveis",
+    label: "Injetáveis",
+    phrase: "injetáveis",
+    intro: "Linhas de expressão, volume e contorno, com doses e pontos pensados para os seus traços.",
+    figure: "injetaveis",
+    caption: "FIG. 04 / Injetáveis",
+  },
+  {
+    id: "laser",
+    label: "Laser",
+    phrase: "tratamentos a laser",
+    intro: "Manchas e marcas de sol, tratadas em sessões espaçadas, com a pele protegida entre uma e outra.",
+    figure: "laser",
+    caption: "FIG. 05 / Laser",
   },
 ];
 
@@ -763,15 +788,30 @@ export const pages = {
     hero: {
       label: "Dermatologia e estética em Belo Horizonte",
       title: "Se cuidar sem parecer outra pessoa.",
+      /** Trecho do título que ganha o marca-texto (precisa existir dentro de title) */
+      highlight: "outra pessoa",
       text: "Aqui, todo tratamento começa por uma avaliação individual com médica dermatologista. O plano é feito para os seus traços, no seu tempo.",
-      photo: photos.bracoLinho,
+      /** Ilustração em fios do hero (a imagem estática sai de scripts/gerar-figuras.mjs) */
+      figure: {
+        caption: "FIG. 01 / Perfil",
+        alt: "Ilustração feita só de fios finos: o perfil de um rosto, com pescoço e ombros.",
+      },
+    },
+    /** Numeração das seções da página inicial, em fonte mono */
+    marks: {
+      tabs: "01 / Tratamentos",
+      method: "02 / Avaliação",
+      doctor: "03 / Quem cuida de você",
+      testimonials: "04 / O que dizem do atendimento",
+      space: "05 / Espaço",
+      contact: "06 / Contato",
     },
     selector: {
       title: "Onde você quer cuidar?",
-      groupLabel: "Escolha uma área",
-      fallback: "Não sabe por onde começar? A avaliação serve para isso.",
+      groupLabel: "Tipos de tratamento",
+      book: "Agendar avaliação",
+      seeCategory: "Ver todos de {categoria}",
       fallbackLink: "Como funciona a avaliação",
-      seeArea: "Ver na lista de tratamentos",
     },
     method: {
       title: "O cuidado está no avesso",
@@ -804,8 +844,6 @@ export const pages = {
     filterLabel: "Filtrar por tipo",
     all: "Todos",
     empty: "Nenhum tratamento neste tipo por enquanto.",
-    areaPrefix: "Tratamentos para",
-    clearArea: "Ver todos",
   },
   treatment: {
     whatIs: "O que é",
@@ -905,7 +943,22 @@ export const form = {
   submit: "Continuar no WhatsApp",
   sent: "Abrimos o WhatsApp com a sua mensagem. Não abriu?",
   sentRetry: "Toque aqui para abrir",
-  privacy: "Nada é guardado neste site. Ao continuar, o WhatsApp abre com a mensagem pronta e você decide se envia.",
+  privacy: "Seus dados vão direto para a conversa no WhatsApp e não ficam guardados no site.",
+};
+
+/* ───────────────────────── Janela "Por onde quer começar?" ───────────────────────── */
+
+/** Abre pelo link "Não sabe por onde começar?" (início e abas). As opções são as categorias e mais "unsure". */
+export const starter = {
+  trigger: "Não sabe por onde começar?",
+  title: "Por onde quer começar?",
+  text: "Escolha o que mais chama sua atenção. A mensagem sai pronta no WhatsApp e a avaliação ajusta o plano depois.",
+  legend: "O que você quer cuidar",
+  unsure: "Ainda estou em dúvida",
+  unsureHint: "A avaliação serve para isso",
+  submit: "Continuar no WhatsApp",
+  close: "Fechar",
+  required: "Escolha uma opção para continuar.",
 };
 
 /* ───────────────────────── Rodapé ───────────────────────── */
@@ -916,4 +969,9 @@ export const footer = {
   responsibleTitle: "Responsável técnica",
   credit: { text: "Site desenvolvido por Vitor Otávio", url: "https://vitorportfolio-sites.vercel.app" },
   photosCredit: "Fotos: Unsplash.",
+  /** Frase grande no fim do rodapé */
+  motto: "O cuidado está no avesso.",
+  cnpjLabel: "CNPJ",
+  emailLabel: "E-mail",
+  phoneLabel: "Telefone",
 };

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Protótipo: figuras em fios | Alva</title>
+    <style>
+      :root {
+        --linho: #eceae4;
+        --algodao: #f8f7f3;
+        --anil: #1c2541;
+        --ardosia: #4e556b;
+        --trama: #3a4a78;
+        --lavado: #aebbd6;
+        --crua: #c9c6bc;
+        --display: "Hedvig Letters Serif Variable", Georgia, serif;
+        --sans: "Albert Sans Variable", system-ui, sans-serif;
+        --mono: "Fragment Mono", ui-monospace, monospace;
+        --gutter: clamp(1.25rem, 4.5vw, 5rem);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--linho);
+        color: var(--anil);
+        font-family: var(--sans);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: var(--lavado);
+        color: var(--anil);
+      }
+      .rotulo-mono {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--ardosia);
+      }
+
+      /* ── Hero ── */
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        min-height: min(100svh, 56rem);
+      }
+      .hero-texto {
+        grid-column: 1 / span 5;
+        align-self: center;
+        padding: 4rem var(--gutter);
+        padding-right: 2.5rem;
+      }
+      h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(2.5rem, 1.55rem + 3.6vw, 4.5rem);
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin: 1rem 0 0;
+        max-width: 12ch;
+      }
+      .hero-texto p {
+        color: var(--ardosia);
+        font-size: 1.1875rem;
+        max-width: 34rem;
+        margin: 1.5rem 0 0;
+      }
+      .figura {
+        position: relative;
+        grid-column: 6 / span 7;
+        margin: 1.5rem var(--gutter) 1.5rem 0;
+      }
+      .figura canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 32rem;
+      }
+      /* marcas de registro nos cantos */
+      .registro {
+        position: absolute;
+        width: 0.875rem;
+        height: 0.875rem;
+        color: var(--trama);
+        pointer-events: none;
+      }
+      .registro::before,
+      .registro::after {
+        content: "";
+        position: absolute;
+        background: currentColor;
+      }
+      .registro::before {
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+      }
+      .registro::after {
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+      }
+      .registro.a {
+        top: -0.4375rem;
+        left: -0.4375rem;
+      }
+      .registro.b {
+        top: -0.4375rem;
+        right: -0.4375rem;
+      }
+      .registro.c {
+        bottom: -0.4375rem;
+        left: -0.4375rem;
+      }
+      .registro.d {
+        bottom: -0.4375rem;
+        right: -0.4375rem;
+      }
+      .legenda {
+        position: absolute;
+        left: 0;
+        bottom: -2rem;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      /* ── Painel de categoria ── */
+      .painel {
+        --painel-fundo: #dfe3ea; /* corporal: lavado clareado sobre linho */
+        --painel-fio: var(--anil);
+        background: var(--painel-fundo);
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        padding: 6rem var(--gutter);
+        gap: 2rem;
+      }
+      .painel[data-atual="injetaveis"] {
+        --painel-fundo: var(--anil);
+        --painel-fio: var(--lavado);
+        color: var(--algodao);
+      }
+      .painel[data-atual="injetaveis"] .rotulo-mono,
+      .painel[data-atual="injetaveis"] .registro {
+        color: var(--lavado);
+      }
+      .painel-texto {
+        grid-column: 1 / span 5;
+        align-self: end;
+      }
+      .painel h2 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0.75rem 0 0;
+      }
+      .painel p {
+        max-width: 30rem;
+        color: inherit;
+        opacity: 0.85;
+      }
+      .painel .figura {
+        grid-column: 6 / span 7;
+        margin: 0;
+        aspect-ratio: 5 / 4;
+      }
+      .painel .figura canvas {
+        min-height: 0;
+      }
+
+      /* ── Barra do protótipo (não vai para o site) ── */
+      .ferramentas {
+        position: fixed;
+        left: 1rem;
+        bottom: 1rem;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+        padding: 0.75rem 1rem;
+        background: var(--algodao);
+        border: 1px solid var(--crua);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        max-width: calc(100vw - 2rem);
+      }
+      .ferramentas button,
+      .ferramentas label {
+        font: inherit;
+        color: var(--anil);
+        cursor: pointer;
+      }
+      .ferramentas button {
+        background: none;
+        border: 1px solid var(--anil);
+        padding: 0.375rem 0.625rem;
+      }
+      :focus-visible {
+        outline: 2px solid var(--trama);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 767px) {
+        .hero,
+        .painel {
+          grid-template-columns: 1fr;
+        }
+        .hero-texto,
+        .figura,
+        .painel-texto,
+        .painel .figura {
+          grid-column: 1;
+        }
+        .hero-texto {
+          padding: 2rem var(--gutter) 1rem;
+        }
+        .hero .figura {
+          margin: 1rem var(--gutter) 4rem;
+          aspect-ratio: 4 / 5;
+        }
+        .figura canvas {
+          min-height: 0;
+        }
+        .painel {
+          padding: 4rem var(--gutter) 5rem;
+        }
+        .ferramentas {
+          position: static;
+          margin: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero" aria-labelledby="t1">
+      <div class="hero-texto">
+        <span class="rotulo-mono">01 / Dermatologia e estética em Belo Horizonte</span>
+        <h1 id="t1">Se cuidar sem parecer outra pessoa.</h1>
+        <p>Aqui, todo tratamento começa por uma avaliação individual com médica dermatologista. O plano é feito para os seus traços, no seu tempo.</p>
+      </div>
+      <figure class="figura" style="margin-bottom: 4rem">
+        <canvas id="perfil" role="img" aria-label="Ilustração de um rosto de perfil, pescoço e colo, desenhados com centenas de fios finos."></canvas>
+        <span class="registro a" aria-hidden="true"></span><span class="registro b" aria-hidden="true"></span>
+        <span class="registro c" aria-hidden="true"></span><span class="registro d" aria-hidden="true"></span>
+        <figcaption class="legenda"><span class="rotulo-mono">Fig. 01 / Perfil</span><span class="rotulo-mono" id="ms1"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="painel" data-atual="corporal" aria-labelledby="t2">
+      <div class="painel-texto">
+        <span class="rotulo-mono">Fig. 02 / Corporal</span>
+        <h2 id="t2">Firmeza e qualidade da pele do corpo.</h2>
+        <p>Radiofrequência e bioestimulador de colágeno, sempre depois da avaliação.</p>
+      </div>
+      <figure class="figura">
+        <canvas id="corporal" role="img" aria-label="Ilustração de ombros, costas e braços, desenhados com fios finos."></canvas>
+        <span class="registro a" aria-hidden="true"></span><span class="registro b" aria-hidden="true"></span>
+        <span class="registro c" aria-hidden="true"></span><span class="registro d" aria-hidden="true"></span>
+        <figcaption class="legenda"><span class="rotulo-mono">Fig. 02 / Corporal</span><span class="rotulo-mono" id="ms2"></span></figcaption>
+      </figure>
+    </section>
+
+    <div class="ferramentas" aria-label="Controles do protótipo">
+      <span>Protótipo</span>
+      <label><input type="checkbox" id="reduzido" /> simular movimento reduzido</label>
+      <button type="button" id="recosturar">costurar de novo</button>
+      <button type="button" id="painelCor">fundo do painel: corporal</button>
+    </div>
+
+    <script type="module">
+      import "@fontsource-variable/hedvig-letters-serif";
+      import "@fontsource-variable/albert-sans/wght.css";
+      import "@fontsource/fragment-mono/latin-400.css";
+      import { cena, vigiar, figuraPerfil, figuraCorporal } from "./fios.js";
+
+      const medidor = (el) => {
+        let soma = 0, n = 0;
+        return (ms) => {
+          soma += ms;
+          n++;
+          if (n === 30) {
+            el.textContent = `${(soma / n).toFixed(1)} ms por quadro`;
+            soma = n = 0;
+          }
+        };
+      };
+
+      const c1El = document.getElementById("perfil");
+      const c2El = document.getElementById("corporal");
+      const painel = document.querySelector(".painel");
+      const c1 = cena(c1El, figuraPerfil(), { aoQuadro: medidor(document.getElementById("ms1")) });
+      let c2 = cena(c2El, figuraCorporal(), { aoQuadro: medidor(document.getElementById("ms2")), cor: getComputedStyle(painel).getPropertyValue("--painel-fio").trim() });
+      vigiar(c1El, c1);
+      let soltar2 = vigiar(c2El, c2);
+
+      // simulação de prefers-reduced-motion, só para avaliar o protótipo
+      document.getElementById("reduzido").addEventListener("change", (e) => {
+        for (const c of [c1, c2]) {
+          if (e.target.checked) {
+            c.parar();
+            c.desenharParado();
+          } else c.iniciar();
+        }
+      });
+      document.getElementById("recosturar").addEventListener("click", () => {
+        c1.recosturar();
+        c2.recosturar();
+      });
+      // alterna o fundo do painel para ver a mesma figura sobre o anil (Injetáveis)
+      document.getElementById("painelCor").addEventListener("click", (e) => {
+        const anil = painel.dataset.atual !== "injetaveis";
+        painel.dataset.atual = anil ? "injetaveis" : "corporal";
+        e.target.textContent = `fundo do painel: ${anil ? "injetáveis (anil)" : "corporal"}`;
+        soltar2();
+        c2 = cena(c2El, figuraCorporal(), { aoQuadro: medidor(document.getElementById("ms2")), cor: getComputedStyle(painel).getPropertyValue("--painel-fio").trim(), costura: false });
+        soltar2 = vigiar(c2El, c2);
+      });
+    </script>
+  </body>
+</html>

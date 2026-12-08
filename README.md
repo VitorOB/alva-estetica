@@ -65,6 +65,30 @@ pedidos pela própria URL.
 
 Dica: o `focus` de cada foto (ex.: `"50% 30%"`) diz qual parte fica visível quando ela é recortada.
 
+## Figuras em fios
+
+As ilustrações em fios (perfil do início e figuras das abas) são desenhadas por código, sem biblioteca:
+
+- `src/lib/fios.ts`: o motor (formas, sorteio dos fios e desenho no canvas);
+- `src/lib/fios-worker.ts`: monta a figura fora da linha principal, para não travar a página;
+- `src/components/Fios.tsx`: mostra a imagem estática e, depois que a pessoa mexe na página, liga o canvas por cima dela.
+
+A imagem estática de cada figura fica em `public/figuras/` e é gerada pelo mesmo motor, na mesma pose. `npm run build` gera de novo; para gerar só as figuras e a textura de grão, rode:
+
+```bash
+npm run figuras
+```
+
+Com "reduzir movimento" ligado no aparelho, o canvas não carrega e fica só a imagem.
+
+## Fonte dos rótulos (Fragment Mono)
+
+Legendas ("FIG. 01 / Perfil") e numeração de seção usam a Fragment Mono 400, reduzida aos caracteres do português (12 KB), em `src/assets/fonts/fragment-mono-sub.woff2`. Para gerar de novo (precisa de Python com `pip install fonttools brotli`):
+
+```bash
+python -m fontTools.subset node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2 --unicodes="U+0020-007E,U+00A0,U+00B7,U+00C0-00FF,U+2013,U+2014,U+2019,U+201C,U+201D,U+2192,U+00D7" --layout-features=kern --flavor=woff2 --output-file=src/assets/fonts/fragment-mono-sub.woff2
+```
+
 ## Favicon
 
 Troque `public/favicon.svg` e rode `npm run icones` para gerar o PNG de 32 px e o ícone de 180 px do iPhone.

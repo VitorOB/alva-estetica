@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router";
-import { areas, categories, pages, treatments, ui, type CategoryId } from "../content/siteConfig";
+import { categories, pages, treatments, ui, type CategoryId } from "../content/siteConfig";
 import { Picture } from "../components/Picture";
 import { WaLink } from "../components/WaLink";
 import { widthSets } from "../lib/images";
@@ -12,9 +12,7 @@ export default function Tratamentos() {
   const [params, setParams] = useSearchParams();
   const raw = params.get("tipo");
   const active = categories.some((c) => c.id === raw) ? (raw as CategoryId) : null;
-  // ?area= vem do seletor da página inicial (Rosto, Pele, Corpo); o filtro por tipo tem prioridade.
-  const area = active ? undefined : areas.find((a) => a.id === params.get("area"));
-  const list = active ? treatments.filter((t) => t.category === active) : area ? treatments.filter((t) => t.areas.includes(area.id)) : treatments;
+  const list = active ? treatments.filter((t) => t.category === active) : treatments;
 
   const select = (id: CategoryId | null) => {
     setParams(id ? { tipo: id } : {}, { replace: true, preventScrollReset: true });
@@ -29,7 +27,7 @@ export default function Tratamentos() {
         <p className="texto-grande medida mt-6 text-ardosia">{copy.text}</p>
 
         <div role="toolbar" aria-label={copy.filterLabel} className="mt-10 flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-8">
-          <button type="button" className="costura min-h-12 font-medium" aria-pressed={active === null && !area} onClick={() => select(null)}>
+          <button type="button" className="costura min-h-12 font-medium" aria-pressed={active === null} onClick={() => select(null)}>
             {copy.all}
           </button>
           {categories.map((c) => (
@@ -38,14 +36,6 @@ export default function Tratamentos() {
             </button>
           ))}
         </div>
-        {area && (
-          <p className="mt-6 text-ardosia">
-            {copy.areaPrefix} <span className="font-medium text-anil">{area.label.toLowerCase()}</span>.{" "}
-            <button type="button" onClick={() => select(null)} className="link-costura min-h-11 text-trama">
-              {copy.clearArea}
-            </button>
-          </p>
-        )}
       </section>
 
       <section aria-label={active ? categoryLabel(active) : copy.all} className="wrap pb-20 md:pb-28">

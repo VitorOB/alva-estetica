@@ -9,14 +9,17 @@ interface ClosingProps {
   text: string;
   defaultTreatment?: string;
   waHref?: string;
+  /** Numeração da seção (página inicial) */
+  mark?: string;
 }
 
 /** Fechamento em anil: convite para a avaliação e o formulário que abre o WhatsApp. */
-export function Closing({ title, text, defaultTreatment, waHref = whatsappLink() }: ClosingProps) {
+export function Closing({ title, text, defaultTreatment, waHref = whatsappLink(), mark }: ClosingProps) {
   return (
-    <section aria-labelledby="fechamento-titulo" className="bg-anil text-algodao">
+    <section aria-labelledby="fechamento-titulo" className="adiado grao bg-anil text-algodao">
       <div className="wrap grid gap-12 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-5">
+          {mark && <p className="marca-secao mb-5">{mark}</p>}
           <h2 id="fechamento-titulo" className="titulo-2">
             {title}
           </h2>

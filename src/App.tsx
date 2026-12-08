@@ -5,6 +5,7 @@ import { applyHead, findRoute } from "./lib/seo";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { StarterDialog } from "./components/StarterDialog";
 import Home from "./pages/Home";
 import Tratamentos from "./pages/Tratamentos";
 import Tratamento from "./pages/Tratamento";
@@ -40,6 +41,7 @@ function Layout() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <StarterDialog />
     </div>
   );
 }

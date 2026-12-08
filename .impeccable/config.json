@@ -1,0 +1,13 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "fragment mono",
+        "createdAt": "2026-12-08T12:42:59.807Z"
+      }
+    ]
+  }
+}
